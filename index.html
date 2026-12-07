@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090f">
+<title>Zenith Clips | Cortador de Vídeos</title>
+
+<style>
+:root {
+  --bg:#09090f;
+  --surface:#11111b;
+  --surface2:#171725;
+  --border:rgba(255,255,255,.08);
+  --purple:#895cff;
+  --purple2:#6840df;
+  --text:#f5f3ff;
+  --muted:#9693aa;
+  --green:#28d9a0;
+  --red:#ff647c;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  padding:30px 18px 60px;
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(115,76,255,.19),transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button,input,select{font:inherit}
+
+.container{width:100%;max-width:850px;margin:auto}
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:38px;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+
+.logo{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg,#9b73ff,#6238df);
+  box-shadow:0 5px 25px rgba(137,92,255,.3);
+  font-size:23px;
+}
+
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.brand-sub{color:var(--muted);font-size:11px;margin-top:2px}
+
+.server-badge{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 12px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:rgba(255,255,255,.035);
+  color:var(--muted);
+  font-size:11px;
+  white-space:nowrap;
+}
+
+.server-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px rgba(40,217,160,.6);
+}
+
+.hero{
+  text-align:center;
+  margin:42px auto 30px;
+  max-width:620px;
+}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;
+  border:1px solid rgba(137,92,255,.25);
+  background:rgba(137,92,255,.09);
+  color:#b9a4ff;
+  border-radius:30px;
+  font-size:11px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+
+.hero h1{
+  font-size:clamp(30px,6vw,48px);
+  line-height:1.12;letter-spacing:-2px;
+  margin:20px 0 12px;font-weight:850;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,#b69cff,#8053ff,#d3baff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+
+.panel{
+  background:linear-gradient(145deg,rgba(25,24,39,.98),rgba(16,16,26,.98));
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:25px;
+  box-shadow:0 20px 70px rgba(0,0,0,.22);
+}
+
+.section-title{font-size:15px;font-weight:750;margin:0 0 5px}
+.section-subtitle{color:var(--muted);font-size:12px;margin:0 0 22px}
+
+label{
+  display:block;color:#c8c4d8;
+  font-size:12px;font-weight:650;
+  margin:17px 0 8px;
+}
+
+input,select{
+  width:100%;min-width:0;height:48px;
+  padding:0 14px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:11px;outline:none;
+  background:#0d0d17;color:var(--text);
+  font-size:14px;
+  transition:border .2s,box-shadow .2s;
+}
+
+input::placeholder{color:#69667c}
+
+input:focus,select:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(137,92,255,.13);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+/* QUALIDADE E LEGENDAS */
+
+.extra-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:4px;
+}
+
+.caption-option{
+  min-height:75px;
+  margin-top:17px;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:11px;
+  background:#0d0d17;
+}
+
+.caption-text{min-width:0}
+
+.caption-title{
+  color:#c8c4d8;
+  font-size:12px;
+  font-weight:700;
+}
+
+.caption-description{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  margin-top:5px;
+}
+
+.switch{
+  position:relative;
+  flex-shrink:0;
+  width:46px;height:26px;
+}
+
+.switch input{
+  position:absolute;
+  opacity:0;
+  width:1px;height:1px;
+}
+
+.switch-track{
+  position:absolute;
+  inset:0;
+  border-radius:30px;
+  background:#343244;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.switch-track:before{
+  content:"";
+  position:absolute;
+  width:20px;height:20px;
+  left:3px;top:3px;
+  border-radius:50%;
+  background:white;
+  transition:.2s;
+}
+
+.switch input:checked + .switch-track{
+  background:var(--purple);
+}
+
+.switch input:checked + .switch-track:before{
+  transform:translateX(20px);
+}
+
+.switch input:focus-visible + .switch-track{
+  outline:2px solid white;
+  outline-offset:3px;
+}
+
+/* BOTÃO */
+
+.generate{
+  width:100%;height:54px;
+  margin-top:25px;border:0;
+  border-radius:12px;
+  background:linear-gradient(100deg,var(--purple2),#9365ff);
+  color:white;font-size:15px;font-weight:800;
+  cursor:pointer;
+  box-shadow:0 8px 28px rgba(119,76,255,.22);
+  transition:transform .2s,filter .2s,opacity .2s;
+}
+
+.generate:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+.generate:disabled{opacity:.65;cursor:wait}
+
+.generate.loading:before{
+  content:"";display:inline-block;
+  width:13px;height:13px;margin-right:9px;
+  vertical-align:-2px;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:white;border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-top:17px;
+}
+
+.feature{
+  padding:13px 8px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.025);
+  text-align:center;
+}
+
+.feature-icon{font-size:18px;margin-bottom:5px}
+.feature strong{display:block;font-size:11px}
+.feature small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+
+.settings{
+  margin-top:18px;padding:15px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:rgba(255,255,255,.02);
+}
+
+.settings summary{color:#c9c1e9;font-size:12px;font-weight:700;cursor:pointer}
+
+.settings small{
+  display:block;color:var(--muted);
+  font-size:11px;line-height:1.5;margin-top:8px;
+}
+
+.status-box{
+  display:none;margin-top:20px;padding:16px;
+  border:1px solid rgba(137,92,255,.22);
+  border-radius:13px;background:rgba(137,92,255,.07);
+}
+
+.status-box.visible{display:block}
+
+.status-heading{
+  display:flex;align-items:center;gap:9px;
+  font-size:12px;font-weight:750;margin-bottom:8px;
+}
+
+.status-message{
+  color:#bcb6d2;font-size:12px;
+  line-height:1.5;overflow-wrap:anywhere;white-space:pre-line;
+}
+
+.status-line{
+  width:100%;height:4px;margin-top:12px;
+  background:rgba(255,255,255,.08);
+  border-radius:10px;overflow:hidden;
+}
+
+.status-line span{
+  display:block;width:35%;height:100%;
+  border-radius:10px;
+  background:linear-gradient(90deg,#8053ff,#c1a7ff);
+  animation:progress 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes progress{
+  from{transform:translateX(-80%)}
+  to{transform:translateX(280%)}
+}
+
+.results{margin-top:32px}
+
+.results-heading{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:10px;margin-bottom:16px;
+}
+
+.results-heading h2{font-size:18px;margin:0}
+
+.count{
+  color:#c5b5ff;font-size:11px;
+  padding:6px 10px;border-radius:20px;
+  background:rgba(137,92,255,.12);
+}
+
+.clips-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.clip{
+  min-width:0;padding:11px;
+  border:1px solid var(--border);
+  border-radius:16px;background:var(--surface);
+  overflow:hidden;
+}
+
+.clip-top{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;gap:8px;
+}
+
+.clip-title{font-size:12px;font-weight:750}
+
+.clip-format{
+  color:#b7a2ff;font-size:10px;
+  background:rgba(137,92,255,.12);
+  padding:5px 7px;border-radius:6px;
+}
+
+.clip video{
+  display:block;width:100%;
+  aspect-ratio:9/16;max-height:520px;
+  object-fit:contain;background:#000;border-radius:10px;
+}
+
+.download{
+  display:block;width:100%;padding:12px;
+  margin-top:10px;border:0;border-radius:9px;
+  background:rgba(40,217,160,.12);
+  color:var(--green);font-size:12px;font-weight:750;
+  cursor:pointer;transition:background .2s;
+}
+
+.download:hover{background:rgba(40,217,160,.2)}
+
+.footer{
+  margin-top:35px;padding-top:20px;
+  border-top:1px solid var(--border);
+  color:#777388;text-align:center;
+  font-size:11px;line-height:1.7;
+}
+
+.footer strong{color:#b7a2ff}
+
+@media(max-width:600px){
+  body{padding:18px 12px 40px}
+  .header{margin-bottom:24px}
+  .hero{margin:30px auto 24px}
+  .hero h1{letter-spacing:-1.3px}
+  .panel{padding:18px 14px;border-radius:17px}
+  .grid,.extra-options{gap:9px}
+  .features{gap:7px}
+  .feature{padding:11px 5px}
+  .clips-grid{grid-template-columns:1fr}
+  .clip{padding:12px}
+  .clip video{max-height:75vh}
+}
+
+@media(max-width:370px){
+  .brand-name{font-size:15px}
+  .server-badge{font-size:9px;padding:7px 8px}
+  .grid,.extra-options{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">✂</div>
+    <div>
+      <div class="brand-name">ZENITH CLIPS</div>
+      <div class="brand-sub">INTELIGÊNCIA ARTIFICIAL PARA VÍDEOS</div>
+    </div>
+  </div>
+
+  <div class="server-badge">
+    <span class="server-dot"></span>
+    Sistema local
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">✦ EDIÇÃO INTELIGENTE</div>
+  <h1>Transforme vídeos em <span>clipes incríveis.</span></h1>
+  <p>
+    Deixe a inteligência artificial encontrar os melhores momentos
+    e transforme vídeos longos em conteúdos verticais.
+  </p>
+</section>
+
+<main class="panel">
+  <h2 class="section-title">Configurar seu vídeo</h2>
+  <p class="section-subtitle">Personalize os cortes e deixe o restante com a IA.</p>
+
+  <label for="url">Link do vídeo</label>
+  <input id="url" type="url" placeholder="Cole aqui o link do YouTube..." inputmode="url" autocomplete="url">
+
+  <div class="grid">
+    <div>
+      <label for="fps">Taxa de quadros</label>
+      <select id="fps">
+        <option value="30">30 FPS</option>
+        <option value="60">60 FPS</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="qtd">Quantidade de clipes</label>
+      <select id="qtd">
+        <option value="3">3 clipes</option>
+        <option value="5" selected>5 clipes</option>
+        <option value="8">8 clipes</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <label for="dur">Duração de cada clipe</label>
+      <select id="dur">
+        <option value="30">30 segundos</option>
+        <option value="45">45 segundos</option>
+        <option value="60" selected>60 segundos</option>
+        <option value="90">90 segundos</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="modo">Enquadramento</label>
+      <select id="modo">
+        <option value="blur">Fundo desfocado</option>
+        <option value="fill">Preencher tela</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="escolha">Como escolher os momentos?</label>
+  <select id="escolha">
+    <option value="auto">✦ Inteligência artificial</option>
+    <option value="igual">Dividir igualmente</option>
+  </select>
+
+  <!-- NOVAS CONFIGURAÇÕES -->
+  <div class="extra-options">
+    <div>
+      <label for="qualidade">Qualidade do vídeo</label>
+      <select id="qualidade">
+        <option value="720">720p • 720 × 1280</option>
+        <option value="1080" selected>1080p • 1080 × 1920</option>
+      </select>
+    </div>
+
+    <div>
+      <div class="caption-option">
+        <div class="caption-text">
+          <div class="caption-title">Legendas automáticas</div>
+          <div class="caption-description">Incorporar legendas diretamente no vídeo</div>
+        </div>
+
+        <label class="switch" for="legendas" style="margin:0">
+          <input type="checkbox" id="legendas">
+          <span class="switch-track"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <button class="generate" id="go" type="button" onclick="gerar()">
+    ✦ GERAR MEUS CLIPES
+  </button>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🤖</div>
+      <strong>IA local</strong>
+      <small>Análise inteligente</small>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <strong>Formato vertical</strong>
+      <small id="formatoInfo">1080 × 1920</small>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <strong>Automático</strong>
+      <small>Cortes inteligentes</small>
+    </div>
+  </div>
+
+  <details class="settings" id="cfg">
+    <summary>⚙ Configurações do servidor</summary>
+
+    <label for="api">Endereço do backend</label>
+    <input id="api" type="url" placeholder="http://localhost:3000">
+
+    <small>
+      No computador onde o servidor está rodando, utilize
+      http://localhost:3000. Para acessar por outro aparelho,
+      será necessário informar o IP local do computador.
+    </small>
+  </details>
+
+  <div class="status-box" id="statusBox">
+    <div class="status-heading">
+      <span>✦</span>
+      <span>PROCESSAMENTO</span>
+    </div>
+
+    <div class="status-message" id="st" aria-live="polite">Aguardando...</div>
+
+    <div class="status-line" id="statusLine">
+      <span></span>
+    </div>
+  </div>
+</main>
+
+<section class="results" id="results" hidden>
+  <div class="results-heading">
+    <h2>Seus clipes</h2>
+    <span class="count" id="clipCount">0 clipes</span>
+  </div>
+  <div class="clips-grid" id="res"></div>
+</section>
+
+<footer class="footer">
+  <strong>ZENITH CLIPS</strong><br>
+  Transformando vídeos em grandes momentos.
+</footer>
+
+</div>
+
+<script>
+const API_PADRAO = "http://localhost:3000";
+
+const $ = id => document.getElementById(id);
+
+const dormir = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+$('api').value = localStorage.getItem('api') || API_PADRAO;
+
+// Atualiza a indicação da resolução escolhida
+$('qualidade').addEventListener('change', () => {
+  $('formatoInfo').textContent =
+    $('qualidade').value === '720'
+      ? '720 × 1280'
+      : '1080 × 1920';
+});
+
+function base() {
+  return $('api').value.trim().replace(/\/+$/, '');
+}
+
+function status(texto, erro = false, concluido = false) {
+  $('statusBox').classList.add('visible');
+  $('st').textContent = texto;
+
+  $('statusLine').style.display =
+    concluido || erro ? 'none' : 'block';
+
+  $('st').style.color = erro
+    ? '#ff647c'
+    : concluido
+      ? '#28d9a0'
+      : '#bcb6d2';
+}
+
+async function baixarArquivo(url, nome) {
+  try {
+    status('Preparando o download de ' + nome + '...');
+
+    const resposta = await fetch(url);
+
+    if (!resposta.ok) {
+      throw new Error('Não foi possível baixar o arquivo.');
+    }
+
+    const blob = await resposta.blob();
+    const objeto = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = objeto;
+    link.download = nome;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(objeto), 1500);
+
+    status('Download iniciado!', false, true);
+
+  } catch (erro) {
+    status(
+      'Não consegui baixar automaticamente. Tente salvar pelo próprio player.',
+      true
+    );
+  }
+}
+
+function adicionarClipe(caminho, numero, servidor) {
+  const urlVideo = new URL(caminho, servidor).href;
+
+  const card = document.createElement('article');
+  card.className = 'clip';
+
+  const topo = document.createElement('div');
+  topo.className = 'clip-top';
+
+  const titulo = document.createElement('span');
+  titulo.className = 'clip-title';
+  titulo.textContent = 'CLIPE ' + String(numero).padStart(2, '0');
+
+  const formato = document.createElement('span');
+  formato.className = 'clip-format';
+  formato.textContent = '9:16 • MP4';
+
+  topo.appendChild(titulo);
+  topo.appendChild(formato);
+
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.src = urlVideo;
+
+  const botao = document.createElement('button');
+  botao.className = 'download';
+  botao.type = 'button';
+  botao.textContent = '↓  BAIXAR CLIPE';
+
+  botao.addEventListener('click', () => {
+    baixarArquivo(urlVideo, 'zenith_clipe_' + numero + '.mp4');
+  });
+
+  card.appendChild(topo);
+  card.appendChild(video);
+  card.appendChild(botao);
+
+  $('res').appendChild(card);
+
+  $('results').hidden = false;
+  $('clipCount').textContent =
+    numero === 1 ? '1 clipe' : numero + ' clipes';
+}
+
+async function gerar() {
+  const servidor = base();
+  const linkVideo = $('url').value.trim();
+
+  if (!servidor) {
+    $('cfg').open = true;
+    status('Informe o endereço do servidor.', true);
+    return;
+  }
+
+  try {
+    new URL(servidor);
+  } catch {
+    $('cfg').open = true;
+    status('O endereço do servidor é inválido.', true);
+    return;
+  }
+
+  if (!linkVideo) {
+    status('Cole o link do vídeo primeiro.', true);
+    $('url').focus();
+    return;
+  }
+
+  try {
+    new URL(linkVideo);
+  } catch {
+    status('O link do vídeo não é válido.', true);
+    $('url').focus();
+    return;
+  }
+
+  localStorage.setItem('api', servidor);
+
+  $('go').disabled = true;
+  $('go').classList.add('loading');
+  $('go').textContent = 'PROCESSANDO VÍDEO...';
+
+  $('res').innerHTML = '';
+  $('results').hidden = true;
+
+  let mostrados = 0;
+
+  try {
+    status('Conectando ao servidor e iniciando o processamento...');
+
+    let resposta;
+
+    try {
+      resposta = await fetch(servidor + '/api/jobs', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          url: linkVideo,
+          fps: Number($('fps').value),
+          qtd: Number($('qtd').value),
+          dur: Number($('dur').value),
+          modo: $('modo').value,
+          escolha: $('escolha').value,
+
+          // NOVAS OPÇÕES ENVIADAS AO BACKEND
+          qualidade: Number($('qualidade').value),
+          legendas: $('legendas').checked
+        })
+      });
+    } catch {
+      throw new Error(
+        'Não consegui conectar ao backend. Verifique se node server.js está rodando e confira o endereço do servidor.'
+      );
+    }
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(dados.erro || 'O servidor recusou a solicitação.');
+    }
+
+    if (!dados.id) {
+      throw new Error('O servidor não retornou o ID do processamento.');
+    }
+
+    status('Solicitação recebida! A IA está trabalhando...');
+
+    let falhas = 0;
+
+    while (true) {
+      await dormir(2500);
+
+      let consulta;
+      let andamento;
+
+      try {
+        consulta = await fetch(
+          servidor + '/api/jobs/' + encodeURIComponent(dados.id)
+        );
+
+        if (!consulta.ok) {
+          throw new Error('Erro ao consultar o servidor.');
+        }
+
+        andamento = await consulta.json();
+        falhas = 0;
+
+      } catch {
+        falhas++;
+
+        if (falhas > 5) {
+          throw new Error('A conexão com o servidor foi perdida.');
+        }
+
+        continue;
+      }
+
+      status(andamento.etapa || 'Processando vídeo...');
+
+      const clipes = Array.isArray(andamento.clipes)
+        ? andamento.clipes
+        : [];
+
+      for (; mostrados < clipes.length; mostrados++) {
+        adicionarClipe(clipes[mostrados], mostrados + 1, servidor);
+      }
+
+      if (andamento.status !== 'rodando') {
+        if (andamento.status === 'erro') {
+          throw new Error(
+            andamento.erro || 'Falha durante o processamento.'
+          );
+        }
+
+        break;
+      }
+    }
+
+    if (mostrados > 0) {
+      status(
+        'Tudo pronto! Seus ' + mostrados + ' clipes foram gerados.',
+        false,
+        true
+      );
+    } else {
+      status(
+        'O processamento terminou, mas nenhum clipe foi retornado.',
+        true
+      );
+    }
+
+  } catch (erro) {
+    status('Erro: ' + erro.message, true);
+
+  } finally {
+    $('go').disabled = false;
+    $('go').classList.remove('loading');
+    $('go').textContent = '✦ GERAR MEUS CLIPES';
+  }
+}
+</script>
+
+</body>
+</html>
