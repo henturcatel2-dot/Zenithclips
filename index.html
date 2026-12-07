@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,693 +5,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090f">
 <title>Zenith Clips | Cortador de Vídeos</title>
-
 <style>
-:root {
-  --bg:#09090f;
-  --surface:#11111b;
-  --surface2:#171725;
-  --border:rgba(255,255,255,.09);
-  --text:#f4f2ff;
-  --muted:#9995ad;
-  --purple:#8b5cf6;
-  --purple2:#6d3ce8;
-  --green:#36d399;
-  --red:#fb7185;
-  --yellow:#fbbf24;
-}
+:root{--bg:#09090f;--surface:#11111b;--surface2:#171725;--border:rgba(255,255,255,.09);--text:#f4f2ff;--muted:#9995ad;--purple:#8b5cf6;--green:#36d399;--red:#fb7185;--yellow:#fbbf24}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at top,#19132b 0%,var(--bg) 55%);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  min-height:100vh;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.container{width:min(1100px,92%);margin:auto}
-header{
-  padding:25px 0;
-  border-bottom:1px solid var(--border);
-}
-.header-content{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
-}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{
-  width:43px;height:43px;border-radius:13px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#a78bfa,#6d28d9);
-  font-size:22px;font-weight:900;
-  box-shadow:0 5px 25px #8b5cf655;
-}
-.logo h1{font-size:21px;margin:0;letter-spacing:-.6px}
-.logo p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.status-pill{
-  display:flex;align-items:center;gap:8px;
-  background:#171725;border:1px solid var(--border);
-  border-radius:30px;padding:9px 13px;
-  font-size:12px;color:var(--muted);
-}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
-.dot.online{background:var(--green);box-shadow:0 0 10px #36d39988}
-.dot.offline{background:var(--red)}
-main{padding:35px 0 70px}
-.hero{text-align:center;margin-bottom:30px}
-.hero h2{font-size:clamp(27px,5vw,43px);margin:0 0 10px;letter-spacing:-1.5px}
-.gradient{
-  background:linear-gradient(90deg,#c4b5fd,#8b5cf6,#e9d5ff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+body{margin:0;background:radial-gradient(ellipse at top,#19132b 0%,var(--bg) 55%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1100px,92%);margin:auto}
+header{padding:25px 0;border-bottom:1px solid var(--border)}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}.logo-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#6d28d9);font-size:22px;font-weight:900;box-shadow:0 5px 25px #8b5cf655}
+.logo h1{font-size:21px;margin:0;letter-spacing:-.6px}.logo p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.status-pill{display:flex;align-items:center;gap:8px;background:#171725;border:1px solid var(--border);border-radius:30px;padding:9px 13px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}.dot.online{background:var(--green);box-shadow:0 0 10px #36d39988}.dot.offline{background:var(--red)}
+main{padding:35px 0 70px}.hero{text-align:center;margin-bottom:30px}.hero h2{font-size:clamp(27px,5vw,43px);margin:0 0 10px;letter-spacing:-1.5px}
+.gradient{background:linear-gradient(90deg,#c4b5fd,#8b5cf6,#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
-.panel{
-  background:linear-gradient(145deg,#151522,#101019);
-  border:1px solid var(--border);
-  border-radius:19px;padding:24px;margin-bottom:20px;
-  box-shadow:0 15px 50px #0003;
-}
-.panel-title{
-  display:flex;align-items:center;gap:10px;
-  font-size:16px;font-weight:700;margin:0 0 20px;
-}
-.panel-title span{
-  width:29px;height:29px;border-radius:9px;
-  display:grid;place-items:center;background:#8b5cf622;
-}
+.panel{background:linear-gradient(145deg,#151522,#101019);border:1px solid var(--border);border-radius:19px;padding:24px;margin-bottom:20px;box-shadow:0 15px 50px #0003}
+.panel-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:0 0 20px}
+.panel-title span{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#8b5cf622}
 label{display:block;font-size:12px;color:#c9c4dc;margin-bottom:8px;font-weight:600}
 .url-wrap{display:flex;gap:10px}
-input,select{
-  width:100%;min-width:0;background:#0b0b13;
-  border:1px solid var(--border);border-radius:10px;
-  color:var(--text);padding:13px 14px;outline:none;
-}
-input:focus,select:focus{border-color:var(--purple)}
-input::placeholder{color:#666176}
-.grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;margin-top:20px;
-}
-.field{min-width:0}
-.switch-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;background:#0b0b13;border:1px solid var(--border);
-  border-radius:10px;padding:12px 13px;min-height:46px;
-}
-.switch-row span{font-size:12px;color:#d7d2e6}
-.switch{
-  appearance:none;width:38px;height:21px;border-radius:20px;
-  background:#393747;position:relative;cursor:pointer;
-  flex-shrink:0;padding:0;border:0;
-}
-.switch:before{
-  content:"";position:absolute;width:15px;height:15px;
-  background:white;border-radius:50%;top:3px;left:3px;
-  transition:.2s;
-}
-.switch:checked{background:var(--purple)}
-.switch:checked:before{left:20px}
-.primary-btn{
-  border:0;border-radius:11px;padding:14px 20px;
-  background:linear-gradient(135deg,#9b72ff,#7139df);
-  color:white;font-weight:800;
-  box-shadow:0 7px 25px #8b5cf633;
-  transition:.2s;
-}
-.primary-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.primary-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.url-wrap .primary-btn{white-space:nowrap}
-.secondary-btn{
-  border:1px solid var(--border);border-radius:10px;
-  background:#191827;color:var(--text);
-  padding:10px 14px;font-size:12px;font-weight:700;
-}
-.secondary-btn:hover{border-color:var(--purple)}
-.progress-panel{display:none}
-.progress-top{
-  display:flex;justify-content:space-between;gap:10px;
-  font-size:13px;margin-bottom:12px;
-}
-.progress-track{height:8px;background:#292638;border-radius:20px;overflow:hidden}
-.progress-bar{
-  height:100%;width:0%;border-radius:20px;
-  background:linear-gradient(90deg,#8b5cf6,#c4b5fd);
-  transition:width .3s;
-}
+input,select{width:100%;min-width:0;background:#0b0b13;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:13px 14px;outline:none}
+input:focus,select:focus{border-color:var(--purple)}input::placeholder{color:#666176}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}.field{min-width:0}
+.primary-btn{border:0;border-radius:11px;padding:14px 20px;background:linear-gradient(135deg,#9b72ff,#7139df);color:white;font-weight:800;box-shadow:0 7px 25px #8b5cf633;transition:.2s}
+.primary-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.primary-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.url-wrap .primary-btn{white-space:nowrap}
+.secondary-btn{border:1px solid var(--border);border-radius:10px;background:#191827;color:var(--text);padding:10px 14px;font-size:12px;font-weight:700}.secondary-btn:hover{border-color:var(--purple)}
+.progress-panel{display:none}.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:12px}
+.progress-track{height:8px;background:#292638;border-radius:20px;overflow:hidden}.progress-bar{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#8b5cf6,#c4b5fd);transition:width .3s}
 .progress-info{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
-.message{
-  display:none;margin-top:15px;padding:13px 15px;
-  border-radius:10px;font-size:12px;line-height:1.5;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.message.error{display:block;background:#fb71851a;border:1px solid #fb718544;color:#fda4af}
-.message.success{display:block;background:#36d39914;border:1px solid #36d39944;color:#6ee7b7}
-.results{display:none}
-.results-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
-}
-.clip-card{
-  background:#0c0c14;border:1px solid var(--border);
-  border-radius:14px;padding:12px;min-width:0;
-}
-.clip-card video{
-  width:100%;aspect-ratio:9/16;max-height:440px;
-  background:#000;border-radius:9px;display:block;
-  object-fit:contain;
-}
-.clip-card h3{font-size:13px;margin:12px 0 5px}
-.clip-card p{font-size:11px;color:var(--muted);margin:0 0 12px}
-.download-btn{
-  display:block;width:100%;text-align:center;
-  border:0;border-radius:9px;padding:11px;
-  background:#292044;color:#d9caff;
-  text-decoration:none;font-size:12px;font-weight:800;
-}
+.message{display:none;margin-top:15px;padding:13px 15px;border-radius:10px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.error{display:block;background:#fb71851a;border:1px solid #fb718544;color:#fda4af}.message.success{display:block;background:#36d39914;border:1px solid #36d39944;color:#6ee7b7}
+.results{display:none}.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.clip-card{background:#0c0c14;border:1px solid var(--border);border-radius:14px;padding:12px;min-width:0}
+.clip-card video{width:100%;aspect-ratio:9/16;max-height:440px;background:#000;border-radius:9px;display:block;object-fit:contain}
+.clip-card h3{font-size:13px;margin:12px 0 5px}.clip-card p{font-size:11px;color:var(--muted);margin:0 0 12px}
+.download-btn{display:block;width:100%;text-align:center;border:0;border-radius:9px;padding:11px;background:#292044;color:#d9caff;text-decoration:none;font-size:12px;font-weight:800}
 .download-btn:hover{background:#3b2b61}
-.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px}
-.settings-toggle{
-  color:var(--muted);font-size:12px;text-decoration:underline;
-  cursor:pointer;background:none;border:0;padding:0;
-}
-.settings-content{display:none;margin-top:15px}
-.settings-content.open{display:block}
-.settings-content p{font-size:11px;color:var(--muted);line-height:1.5}
-.api-row{display:flex;gap:9px}
-.api-row button{white-space:nowrap}
+.settings-toggle{color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+.settings-content{display:none;margin-top:15px}.settings-content.open{display:block}.settings-content p{font-size:11px;color:var(--muted);line-height:1.5}
+.api-row{display:flex;gap:9px}.api-row button{white-space:nowrap}
 .footer{text-align:center;color:#686477;font-size:11px;padding:25px 0}
-@media(max-width:750px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .panel{padding:18px}
-}
-@media(max-width:480px){
-  main{padding-top:25px}
-  .grid{grid-template-columns:1fr 1fr;gap:12px}
-  .url-wrap{flex-direction:column}
-  .url-wrap .primary-btn{width:100%}
-  .results-grid{grid-template-columns:1fr}
-  .hero p{font-size:12px}
-  .panel{padding:15px}
-  .api-row{flex-direction:column}
-}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:18px}}
+@media(max-width:480px){main{padding-top:25px}.grid{grid-template-columns:1fr 1fr;gap:12px}.url-wrap{flex-direction:column}.url-wrap .primary-btn{width:100%}.results-grid{grid-template-columns:1fr}.hero p{font-size:12px}.panel{padding:15px}.api-row{flex-direction:column}}
 </style>
 </head>
-
 <body>
-<header>
-  <div class="container header-content">
-    <div class="logo">
-      <div class="logo-icon">Z</div>
-      <div>
-        <h1>ZENITH CLIPS</h1>
-        <p>INTELIGÊNCIA ARTIFICIAL PARA VÍDEOS</p>
-      </div>
-    </div>
-    <div class="status-pill">
-      <span class="dot" id="serverDot"></span>
-      <span id="serverStatus">Verificando servidor...</span>
-    </div>
-  </div>
-</header>
-
+<header><div class="container header-content">
+  <div class="logo"><div class="logo-icon">Z</div><div><h1>ZENITH CLIPS</h1><p>CORTADOR AUTOMÁTICO DE VÍDEOS</p></div></div>
+  <div class="status-pill"><span class="dot" id="serverDot"></span><span id="serverStatus">Verificando servidor...</span></div>
+</div></header>
 <main class="container">
-  <section class="hero">
-    <h2>Transforme vídeos em <span class="gradient">clips virais.</span></h2>
-    <p>Encontre os melhores momentos, gere cortes verticais e adicione legendas automaticamente.</p>
-  </section>
-
+  <section class="hero"><h2>Transforme vídeos em <span class="gradient">clips verticais.</span></h2><p>Gere cortes para celular automaticamente, sem inteligência artificial.</p></section>
   <section class="panel">
     <h3 class="panel-title"><span>▶</span> Vídeo de origem</h3>
     <label for="videoUrl">Link do YouTube</label>
-    <div class="url-wrap">
-      <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
-      <button class="primary-btn" id="startBtn" onclick="iniciarProcessamento()">GERAR CLIPS ✨</button>
-    </div>
-
+    <div class="url-wrap"><input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"><button class="primary-btn" id="startBtn" onclick="iniciarProcessamento()">GERAR CLIPS</button></div>
     <div class="grid">
-      <div class="field">
-        <label for="fps">Taxa de quadros</label>
-        <select id="fps">
-          <option value="30">30 FPS</option>
-          <option value="60" selected>60 FPS</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="qtd">Quantidade de clips</label>
-        <select id="qtd">
-          <option value="3">3 clips</option>
-          <option value="5" selected>5 clips</option>
-          <option value="8">8 clips</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="dur">Duração de cada clip</label>
-        <select id="dur">
-          <option value="30">30 segundos</option>
-          <option value="45">45 segundos</option>
-          <option value="60" selected>60 segundos</option>
-          <option value="90">90 segundos</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="qualidade">Resolução</label>
-        <select id="qualidade">
-          <option value="720">720 × 1280</option>
-          <option value="1080" selected>1080 × 1920</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="modo">Estilo de enquadramento</label>
-        <select id="modo">
-          <option value="blur">Fundo desfocado</option>
-          <option value="fill">Preencher tela</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="escolha">Seleção dos momentos</label>
-        <select id="escolha">
-          <option value="auto" selected>IA escolhe os melhores</option>
-          <option value="igual">Cortes em intervalos iguais</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Legendas automáticas</label>
-        <div class="switch-row">
-          <span>Gerar legendas</span>
-          <input class="switch" id="legendas" type="checkbox" checked>
-        </div>
-      </div>
+      <div class="field"><label for="fps">Taxa de quadros</label><select id="fps"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option></select></div>
+      <div class="field"><label for="qtd">Quantidade de clips</label><select id="qtd"><option value="3">3 clips</option><option value="5" selected>5 clips</option><option value="8">8 clips</option></select></div>
+      <div class="field"><label for="dur">Duração de cada clip</label><select id="dur"><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60" selected>60 segundos</option><option value="90">90 segundos</option></select></div>
+      <div class="field"><label for="qualidade">Resolução</label><select id="qualidade"><option value="720">720 × 1280</option><option value="1080" selected>1080 × 1920</option></select></div>
+      <div class="field"><label for="modo">Estilo de enquadramento</label><select id="modo"><option value="blur">Fundo desfocado</option><option value="fill">Preencher tela</option></select></div>
     </div>
-
     <div style="margin-top:20px">
       <button class="settings-toggle" onclick="alternarConfiguracoes()">⚙ Configuração do servidor</button>
       <div class="settings-content" id="settingsContent">
         <label for="api" style="margin-top:15px">Endereço do servidor</label>
-        <div class="api-row">
-          <input id="api" type="url" placeholder="https://seu-servidor.trycloudflare.com">
-          <button class="secondary-btn" onclick="salvarServidor()">SALVAR</button>
-          <button class="secondary-btn" onclick="testarServidor()">TESTAR</button>
-        </div>
-        <p>O endereço é usado para conectar esta página ao servidor que processa os vídeos no seu computador.</p>
+        <div class="api-row"><input id="api" type="url" placeholder="https://seu-servidor.trycloudflare.com"><button class="secondary-btn" onclick="salvarServidor()">SALVAR</button><button class="secondary-btn" onclick="testarServidor()">TESTAR</button></div>
+        <p>Endereço do servidor que processa os vídeos no seu computador.</p>
       </div>
     </div>
-
     <div class="message" id="message"></div>
   </section>
-
   <section class="panel progress-panel" id="progressPanel">
-    <div class="progress-top">
-      <strong id="progressTitle">Preparando...</strong>
-      <strong id="progressPercent">0%</strong>
-    </div>
-    <div class="progress-track">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
+    <div class="progress-top"><strong id="progressTitle">Preparando...</strong><strong id="progressPercent">0%</strong></div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
     <div class="progress-info" id="progressInfo">Aguardando o servidor...</div>
   </section>
-
-  <section class="panel results" id="resultsPanel">
-    <h3 class="panel-title"><span>✦</span> Seus clips</h3>
-    <div class="results-grid" id="resultsGrid"></div>
-  </section>
+  <section class="panel results" id="resultsPanel"><h3 class="panel-title"><span>✦</span> Seus clips</h3><div class="results-grid" id="resultsGrid"></div></section>
 </main>
-
-<footer class="footer">
-  ZENITH CLIPS · Transformando vídeos em conteúdo.
-</footer>
-
+<footer class="footer">ZENITH CLIPS · Transformando vídeos em conteúdo.</footer>
 <script>
-const API_PADRAO = "https://specialist-drinks-variable-coupled.trycloudflare.com";
-
+const API_PADRAO = "https://biographies-anytime-creator-salon.trycloudflare.com";
 const $ = id => document.getElementById(id);
-
 let processando = false;
-let jobAtual = null;
 
-function obterServidor() {
-  return ($("api").value || API_PADRAO).trim().replace(/\/+$/, "");
+function obterServidor(){return ($("api").value||API_PADRAO).trim().replace(/\/+$/,"");}
+function mostrarMensagem(texto,tipo="error"){const el=$("message");el.textContent=texto;el.className="message "+tipo;}
+function limparMensagem(){$("message").textContent="";$("message").className="message";}
+function alternarConfiguracoes(){$("settingsContent").classList.toggle("open");}
+function salvarServidor(){
+  const servidor=obterServidor();
+  try{const url=new URL(servidor);if(!["http:","https:"].includes(url.protocol))throw new Error();
+    localStorage.setItem("zenith_api",servidor);$("api").value=servidor;mostrarMensagem("Endereço do servidor salvo.","success");
+  }catch{mostrarMensagem("Informe um endereço válido para o servidor.");}
 }
-
-function mostrarMensagem(texto, tipo = "error") {
-  const elemento = $("message");
-  elemento.textContent = texto;
-  elemento.className = "message " + tipo;
+function atualizarStatus(online){$("serverDot").className=online?"dot online":"dot offline";$("serverStatus").textContent=online?"Servidor conectado":"Servidor desconectado";}
+async function testarServidor(){
+  limparMensagem();const servidor=obterServidor();$("serverStatus").textContent="Testando...";
+  try{const resposta=await fetch(servidor+"/api/health",{cache:"no-store"});if(!resposta.ok)throw new Error("HTTP "+resposta.status);
+    const dados=await resposta.json();if(dados.status!=="online")throw new Error("Resposta inesperada do servidor.");
+    atualizarStatus(true);mostrarMensagem("Conexão com o Zenith Clips estabelecida!","success");
+  }catch(erro){atualizarStatus(false);mostrarMensagem("Não foi possível conectar ao servidor.\n"+erro.message);}
 }
-
-function limparMensagem() {
-  $("message").textContent = "";
-  $("message").className = "message";
+async function verificarServidor(){try{const r=await fetch(obterServidor()+"/api/health",{cache:"no-store"});if(!r.ok)throw new Error();const d=await r.json();atualizarStatus(d.status==="online");}catch{atualizarStatus(false);}}
+function atualizarProgresso(porcentagem,titulo,detalhe){const v=Math.max(0,Math.min(100,Number(porcentagem)||0));$("progressBar").style.width=v+"%";$("progressPercent").textContent=v+"%";$("progressTitle").textContent=titulo;$("progressInfo").textContent=detalhe;}
+function normalizarCaminho(caminho){
+  if(!caminho)return null;const limpo=String(caminho).replace(/\\/g,"/");
+  if(/^https?:\/\//i.test(limpo)){const url=new URL(limpo);if(url.origin!==new URL(obterServidor()).origin)throw new Error("Endereço de arquivo inesperado.");return url.href;}
+  const relativo=limpo.startsWith("/")?limpo:"/"+limpo;if(!relativo.startsWith("/clips/"))throw new Error("Caminho de clipe inválido.");return obterServidor()+relativo;
 }
-
-function alternarConfiguracoes() {
-  $("settingsContent").classList.toggle("open");
-}
-
-function salvarServidor() {
-  const servidor = obterServidor();
-
-  try {
-    const url = new URL(servidor);
-    if (!["http:", "https:"].includes(url.protocol)) {
-      throw new Error("Endereço inválido.");
-    }
-
-    localStorage.setItem("zenith_api", servidor);
-    $("api").value = servidor;
-    mostrarMensagem("Endereço do servidor salvo.", "success");
-  } catch {
-    mostrarMensagem("Informe um endereço válido para o servidor.");
-  }
-}
-
-async function testarServidor() {
-  limparMensagem();
-
-  const servidor = obterServidor();
-  if (!servidor) {
-    mostrarMensagem("Informe o endereço do servidor.");
-    return;
-  }
-
-  $("serverStatus").textContent = "Testando...";
-  $("serverDot").className = "dot";
-
-  try {
-    const resposta = await fetch(servidor + "/api/health", {
-      method: "GET",
-      cache: "no-store"
-    });
-
-    if (!resposta.ok) throw new Error("Servidor respondeu com erro HTTP " + resposta.status);
-
-    const dados = await resposta.json();
-
-    if (dados.status !== "online") {
-      throw new Error("O servidor respondeu, mas não confirmou que está online.");
-    }
-
-    atualizarStatus(true);
-    mostrarMensagem("Conexão com o Zenith Clips estabelecida!", "success");
-  } catch (erro) {
-    atualizarStatus(false);
-    mostrarMensagem("Não foi possível conectar ao servidor.\n" + erro.message);
-  }
-}
-
-function atualizarStatus(online) {
-  $("serverDot").className = online ? "dot online" : "dot offline";
-  $("serverStatus").textContent = online ? "Servidor conectado" : "Servidor desconectado";
-}
-
-async function verificarServidor() {
-  try {
-    const resposta = await fetch(obterServidor() + "/api/health", {
-      cache: "no-store"
-    });
-    if (!resposta.ok) throw new Error();
-    const dados = await resposta.json();
-    atualizarStatus(dados.status === "online");
-  } catch {
-    atualizarStatus(false);
-  }
-}
-
-function atualizarProgresso(porcentagem, titulo, detalhe) {
-  const valor = Math.max(0, Math.min(100, Number(porcentagem) || 0));
-  $("progressBar").style.width = valor + "%";
-  $("progressPercent").textContent = valor + "%";
-  $("progressTitle").textContent = titulo;
-  $("progressInfo").textContent = detalhe;
-}
-
-function normalizarCaminho(caminho) {
-  if (!caminho) return null;
-
-  // O backend pode devolver o caminho como /clips/arquivo.mp4
-  // ou clips/arquivo.mp4.
-  const limpo = String(caminho).replace(/\\/g, "/");
-
-  if (/^https?:\/\//i.test(limpo)) {
-    const url = new URL(limpo);
-    if (url.origin !== new URL(obterServidor()).origin) {
-      throw new Error("O servidor retornou um endereço de arquivo inesperado.");
-    }
-    return url.href;
-  }
-
-  const relativo = limpo.startsWith("/") ? limpo : "/" + limpo;
-
-  if (!relativo.startsWith("/clips/")) {
-    throw new Error("O servidor retornou um caminho de clip inválido.");
-  }
-
-  return obterServidor() + relativo;
-}
-
-function nomeArquivo(url, indice) {
-  try {
-    const nome = new URL(url).pathname.split("/").pop();
-    return nome || "zenith-clip-" + indice + ".mp4";
-  } catch {
-    return "zenith-clip-" + indice + ".mp4";
-  }
-}
-
-function adicionarClipe(caminho, indice) {
-  const url = normalizarCaminho(caminho);
-  if (!url) return;
-
-  const card = document.createElement("article");
-  card.className = "clip-card";
-
-  const video = document.createElement("video");
-  video.src = url;
-  video.controls = true;
-  video.playsInline = true;
-  video.preload = "metadata";
-
-  const titulo = document.createElement("h3");
-  titulo.textContent = "Clip " + indice;
-
-  const descricao = document.createElement("p");
-  descricao.textContent = "Formato vertical · MP4";
-
-  const botao = document.createElement("a");
-  botao.className = "download-btn";
-  botao.href = url;
-  botao.download = nomeArquivo(url, indice);
-  botao.textContent = "⬇ Baixar clip";
-
-  // O download usa a resposta do próprio servidor.
-  botao.addEventListener("click", async evento => {
-    evento.preventDefault();
-    const textoOriginal = botao.textContent;
-    botao.textContent = "Preparando download...";
-
-    try {
-      const resposta = await fetch(url);
-      if (!resposta.ok) throw new Error("Falha ao baixar o vídeo.");
-
-      const blob = await resposta.blob();
-      const arquivo = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = arquivo;
-      link.download = nomeArquivo(url, indice);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(arquivo);
-    } catch (erro) {
-      mostrarMensagem("Não foi possível baixar o clip: " + erro.message);
-    } finally {
-      botao.textContent = textoOriginal;
-    }
+function nomeArquivo(url,indice){try{return new URL(url).pathname.split("/").pop()||"zenith-clip-"+indice+".mp4";}catch{return "zenith-clip-"+indice+".mp4";}}
+function adicionarClipe(caminho,indice){
+  const url=normalizarCaminho(caminho);if(!url)return;const card=document.createElement("article");card.className="clip-card";
+  const video=document.createElement("video");video.src=url;video.controls=true;video.playsInline=true;video.preload="metadata";
+  const titulo=document.createElement("h3");titulo.textContent="Clip "+indice;
+  const descricao=document.createElement("p");descricao.textContent="Formato vertical · MP4";
+  const botao=document.createElement("a");botao.className="download-btn";botao.href=url;botao.download=nomeArquivo(url,indice);botao.textContent="⬇ Baixar clip";
+  botao.addEventListener("click",async evento=>{evento.preventDefault();const original=botao.textContent;botao.textContent="Preparando download...";
+    try{const resposta=await fetch(url);if(!resposta.ok)throw new Error("Falha ao baixar o vídeo.");const blob=await resposta.blob();const arquivo=URL.createObjectURL(blob);const link=document.createElement("a");link.href=arquivo;link.download=nomeArquivo(url,indice);document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(arquivo),60000);}
+    catch(erro){mostrarMensagem("Não foi possível baixar o clipe: "+erro.message);}finally{botao.textContent=original;}
   });
-
-  card.append(video, titulo, descricao, botao);
-  $("resultsGrid").appendChild(card);
+  card.append(video,titulo,descricao,botao);$("resultsGrid").appendChild(card);
 }
-
-function extrairErro(dados) {
-  if (!dados) return "O servidor retornou uma resposta vazia.";
-  return dados.erro || dados.mensagem || dados.message || "Ocorreu um erro durante o processamento.";
+function extrairErro(dados){return dados?.erro||dados?.mensagem||dados?.message||"Ocorreu um erro durante o processamento.";}
+async function iniciarProcessamento(){
+  if(processando)return;limparMensagem();const url=$("videoUrl").value.trim();if(!url){mostrarMensagem("Cole o link do vídeo do YouTube.");$("videoUrl").focus();return;}
+  let validada;try{validada=new URL(url);}catch{mostrarMensagem("O link informado não é válido.");return;}
+  if(!["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(validada.hostname.toLowerCase())){mostrarMensagem("Por enquanto, o Zenith Clips aceita links do YouTube.");return;}
+  processando=true;$("startBtn").disabled=true;$("startBtn").textContent="PROCESSANDO...";$("progressPanel").style.display="block";$("resultsPanel").style.display="none";$("resultsGrid").innerHTML="";
+  atualizarProgresso(3,"Conectando ao servidor","Enviando as configurações...");
+  const configuracoes={url,fps:Number($("fps").value),qtd:Number($("qtd").value),dur:Number($("dur").value),modo:$("modo").value,qualidade:Number($("qualidade").value)};
+  try{
+    const resposta=await fetch(obterServidor()+"/api/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(configuracoes)});
+    const dados=await resposta.json().catch(()=>null);if(!resposta.ok)throw new Error(extrairErro(dados));
+    if(!dados?.id)throw new Error("O servidor não retornou o identificador do processamento.");
+    atualizarStatus(true);await acompanharProcessamento(dados.id);
+  }catch(erro){atualizarProgresso(0,"Falha no processamento","Verifique a conexão e tente novamente.");mostrarMensagem(erro.message||"Não foi possível iniciar o processamento.");}
+  finally{processando=false;$("startBtn").disabled=false;$("startBtn").textContent="GERAR CLIPS";}
 }
-
-async function iniciarProcessamento() {
-  if (processando) return;
-
-  limparMensagem();
-
-  const url = $("videoUrl").value.trim();
-
-  if (!url) {
-    mostrarMensagem("Cole o link do vídeo do YouTube.");
-    $("videoUrl").focus();
-    return;
+async function acompanharProcessamento(id){
+  const inicio=Date.now(),limite=60*60*1000;
+  while(Date.now()-inicio<limite){
+    await new Promise(resolve=>setTimeout(resolve,2500));
+    const resposta=await fetch(obterServidor()+"/api/jobs/"+encodeURIComponent(id),{cache:"no-store"});
+    const dados=await resposta.json().catch(()=>null);if(!resposta.ok)throw new Error(extrairErro(dados));if(!dados)throw new Error("Resposta inválida do servidor.");
+    const status=String(dados.status||"").toLowerCase(),etapa=dados.etapa||"Processando vídeo...",progresso=Number(dados.progresso);
+    if(Number.isFinite(progresso))atualizarProgresso(progresso,etapa,"O Zenith Clips está trabalhando no seu vídeo.");
+    else{$("progressTitle").textContent=etapa;$("progressInfo").textContent="O processamento continua em andamento...";}
+    if(["concluido","concluído","completed","success"].includes(status)){
+      const clipes=Array.isArray(dados.clipes)?dados.clipes:[];if(!clipes.length)throw new Error("O processamento terminou, mas nenhum clipe foi retornado.");
+      $("resultsGrid").innerHTML="";clipes.forEach((clip,i)=>{const caminho=typeof clip==="string"?clip:clip.url||clip.caminho||clip.arquivo;if(caminho)adicionarClipe(caminho,i+1);});
+      if(!$("resultsGrid").children.length)throw new Error("Não foi possível localizar os arquivos dos clipes.");
+      $("resultsPanel").style.display="block";atualizarProgresso(100,"Clipes prontos!","Seu vídeo foi processado com sucesso.");mostrarMensagem("Processamento concluído! Seus clipes estão prontos.","success");$("resultsPanel").scrollIntoView({behavior:"smooth",block:"start"});return;
+    }
+    if(["erro","error","failed"].includes(status))throw new Error(extrairErro(dados));
   }
-
-  let urlValidada;
-  try {
-    urlValidada = new URL(url);
-  } catch {
-    mostrarMensagem("O link informado não é válido.");
-    return;
-  }
-
-  const hostsPermitidos = [
-    "youtube.com",
-    "www.youtube.com",
-    "m.youtube.com",
-    "youtu.be"
-  ];
-
-  if (!hostsPermitidos.includes(urlValidada.hostname.toLowerCase())) {
-    mostrarMensagem("Por enquanto, o Zenith Clips aceita links do YouTube.");
-    return;
-  }
-
-  processando = true;
-  $("startBtn").disabled = true;
-  $("startBtn").textContent = "PROCESSANDO...";
-  $("progressPanel").style.display = "block";
-  $("resultsPanel").style.display = "none";
-  $("resultsGrid").innerHTML = "";
-
-  atualizarProgresso(3, "Conectando ao servidor", "Enviando as configurações...");
-
-  const configuracoes = {
-    url,
-    fps: Number($("fps").value),
-    qtd: Number($("qtd").value),
-    dur: Number($("dur").value),
-    modo: $("modo").value,
-    escolha: $("escolha").value,
-    qualidade: Number($("qualidade").value),
-    legendas: $("legendas").checked
-  };
-
-  try {
-    const resposta = await fetch(obterServidor() + "/api/jobs", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(configuracoes)
-    });
-
-    const dados = await resposta.json().catch(() => null);
-
-    if (!resposta.ok) {
-      throw new Error(extrairErro(dados));
-    }
-
-    const id = dados && (dados.id || dados.jobId || dados.job_id);
-
-    if (!id) {
-      throw new Error("O servidor não retornou o identificador do processamento.");
-    }
-
-    jobAtual = id;
-    atualizarStatus(true);
-    await acompanharProcessamento(id);
-
-  } catch (erro) {
-    atualizarProgresso(0, "Falha no processamento", "Verifique a conexão e tente novamente.");
-    mostrarMensagem(erro.message || "Não foi possível iniciar o processamento.");
-  } finally {
-    processando = false;
-    jobAtual = null;
-    $("startBtn").disabled = false;
-    $("startBtn").textContent = "GERAR CLIPS ✨";
-  }
-}
-
-async function acompanharProcessamento(id) {
-  const inicio = Date.now();
-  const limite = 60 * 60 * 1000;
-
-  while (Date.now() - inicio < limite) {
-    await new Promise(resolve => setTimeout(resolve, 2500));
-
-    const resposta = await fetch(
-      obterServidor() + "/api/jobs/" + encodeURIComponent(id),
-      { cache: "no-store" }
-    );
-
-    const dados = await resposta.json().catch(() => null);
-
-    if (!resposta.ok) {
-      throw new Error(extrairErro(dados));
-    }
-
-    if (!dados) {
-      throw new Error("O servidor retornou uma resposta inválida.");
-    }
-
-    const status = String(dados.status || "").toLowerCase();
-    const etapa = dados.etapa || dados.mensagem || "Processando vídeo...";
-    const progresso = Number(dados.progresso);
-
-    if (Number.isFinite(progresso)) {
-      atualizarProgresso(progresso, etapa, "O Zenith Clips está trabalhando no seu vídeo.");
-    } else {
-      // O backend pode não fornecer porcentagem; mostramos uma indicação
-      // visual sem inventar um percentual real.
-      $("progressTitle").textContent = etapa;
-      $("progressInfo").textContent = "O processamento continua em andamento...";
-    }
-
-    if (
-      status === "concluido" ||
-      status === "concluído" ||
-      status === "completed" ||
-      status === "success"
-    ) {
-      const clipes = Array.isArray(dados.clipes) ? dados.clipes : [];
-
-      if (!clipes.length) {
-        throw new Error("O processamento terminou, mas nenhum clip foi retornado.");
-      }
-
-      $("resultsGrid").innerHTML = "";
-      clipes.forEach((clip, indice) => {
-        const caminho = typeof clip === "string"
-          ? clip
-          : clip.url || clip.caminho || clip.arquivo;
-
-        if (caminho) adicionarClipe(caminho, indice + 1);
-      });
-
-      if (!$("resultsGrid").children.length) {
-        throw new Error("Não foi possível localizar os arquivos dos clips.");
-      }
-
-      $("resultsPanel").style.display = "block";
-      atualizarProgresso(100, "Clips prontos!", "Seu vídeo foi processado com sucesso.");
-      mostrarMensagem("Processamento concluído! Seus clips estão prontos para assistir e baixar.", "success");
-      $("resultsPanel").scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-
-    if (status === "erro" || status === "error" || status === "failed") {
-      throw new Error(extrairErro(dados));
-    }
-  }
-
   throw new Error("O processamento excedeu o limite de 1 hora. Verifique o servidor.");
 }
-
-(function iniciarPagina() {
-  const salvo = localStorage.getItem("zenith_api");
-  $("api").value = salvo || API_PADRAO;
-  verificarServidor();
-})();
+(function iniciarPagina(){const salvo=localStorage.getItem("zenith_api");$("api").value=salvo||API_PADRAO;verificarServidor();})();
 </script>
 </body>
 </html>
